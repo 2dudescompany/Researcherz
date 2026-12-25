@@ -136,56 +136,6 @@
   animation: modalPop 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Subtle moving abstract background for Researcherz entry screen */
-@keyframes floatOrbA {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  33% { transform: translate3d(6vw, 4vh, 0) scale(1.08); }
-  66% { transform: translate3d(-4vw, 8vh, 0) scale(0.95); }
-}
-
-@keyframes floatOrbB {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  35% { transform: translate3d(-7vw, -5vh, 0) scale(1.1); }
-  70% { transform: translate3d(4vw, -8vh, 0) scale(0.96); }
-}
-
-@keyframes floatOrbC {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(-5vw, 6vh, 0) scale(1.12); }
-}
-
-@keyframes driftGrid {
-  0% { background-position: 0 0; }
-  100% { background-position: 48px 48px; }
-}
-
-.entry-grid-bg {
-  background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px);
-  background-size: 24px 24px;
-  animation: driftGrid 24s linear infinite;
-}
-
-.entry-orb-a {
-  animation: floatOrbA 18s ease-in-out infinite;
-}
-
-.entry-orb-b {
-  animation: floatOrbB 22s ease-in-out infinite;
-}
-
-.entry-orb-c {
-  animation: floatOrbC 20s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .entry-grid-bg,
-  .entry-orb-a,
-  .entry-orb-b,
-  .entry-orb-c {
-    animation: none;
-  }
-}
-
 @keyframes tokenPulse {
   0% {
     transform: scale(0.92);
