@@ -5,18 +5,16 @@ interface BlobNode {
   y: number;
   baseX: number;
   baseY: number;
-  vx: number;
-  vy: number;
   radius: number;
   color: string;
   phase: number;
   speed: number;
-  pull: number; // cursor responsiveness
+  pull: number;
 }
 
 /**
- * Lightweight Stripe/Linear-style Interactive Mesh Gradient canvas.
- * Color nodes drift organically and respond smoothly to cursor movement with inertia.
+ * Retro-warm Interactive Mesh Gradient canvas.
+ * Analog Kodak/Bauhaus palette on warm paper cream with subtle film grain & fine blueprint grid.
  */
 export function InteractiveMeshBackground() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -35,20 +33,18 @@ export function InteractiveMeshBackground() {
     let height = window.innerHeight;
     let rafId = 0;
 
-    // Normalized mesh nodes matched to Researcherz palette (Yuvraj blue + Hunny orange + sky/slate)
+    // Warm analog/retro palette echoing Yuvraj (cerulean) + Hunny (burnt orange) + ochre/teal
     const nodes: BlobNode[] = [
-      { x: 0.18, y: 0.22, baseX: 0.18, baseY: 0.22, vx: 0, vy: 0, radius: 0.56, color: 'rgba(37, 99, 235, 0.42)', phase: 0, speed: 0.00042, pull: 0.18 },
-      { x: 0.82, y: 0.78, baseX: 0.82, baseY: 0.78, vx: 0, vy: 0, radius: 0.58, color: 'rgba(249, 115, 22, 0.36)', phase: 1.9, speed: 0.00038, pull: 0.16 },
-      { x: 0.76, y: 0.18, baseX: 0.76, baseY: 0.18, vx: 0, vy: 0, radius: 0.48, color: 'rgba(56, 189, 248, 0.34)', phase: 3.4, speed: 0.00045, pull: 0.2 },
-      { x: 0.24, y: 0.82, baseX: 0.24, baseY: 0.82, vx: 0, vy: 0, radius: 0.46, color: 'rgba(99, 102, 241, 0.24)', phase: 4.8, speed: 0.00034, pull: 0.14 },
-      { x: 0.52, y: 0.48, baseX: 0.52, baseY: 0.48, vx: 0, vy: 0, radius: 0.44, color: 'rgba(251, 191, 36, 0.22)', phase: 2.6, speed: 0.0005, pull: 0.24 },
+      { x: 0.16, y: 0.22, baseX: 0.16, baseY: 0.22, radius: 0.56, color: 'rgba(43, 108, 176, 0.40)', phase: 0, speed: 0.0004, pull: 0.18 },
+      { x: 0.84, y: 0.78, baseX: 0.84, baseY: 0.78, radius: 0.58, color: 'rgba(221, 107, 32, 0.38)', phase: 1.9, speed: 0.00036, pull: 0.17 },
+      { x: 0.78, y: 0.18, baseX: 0.78, baseY: 0.18, radius: 0.5, color: 'rgba(214, 158, 46, 0.32)', phase: 3.4, speed: 0.00044, pull: 0.2 },
+      { x: 0.22, y: 0.82, baseX: 0.22, baseY: 0.82, radius: 0.48, color: 'rgba(49, 151, 149, 0.28)', phase: 4.8, speed: 0.00032, pull: 0.15 },
+      { x: 0.5, y: 0.48, baseX: 0.5, baseY: 0.48, radius: 0.42, color: 'rgba(224, 122, 95, 0.26)', phase: 2.5, speed: 0.00048, pull: 0.24 },
     ];
 
-    // Smoothly interpolated pointer position (normalized 0..1)
     const pointer = { x: 0.5, y: 0.5, targetX: 0.5, targetY: 0.5, active: false };
 
     const resize = () => {
-      // Lower internal canvas scale keeps blur buttery smooth & super fast on any GPU
       const scale = 0.5;
       width = window.innerWidth;
       height = window.innerHeight;
@@ -68,12 +64,11 @@ export function InteractiveMeshBackground() {
     };
 
     const drawFrame = (time: number) => {
-      // Ease pointer smoothly
       pointer.x += (pointer.targetX - pointer.x) * 0.05;
       pointer.y += (pointer.targetY - pointer.y) * 0.05;
 
-      // Soft alabaster base
-      ctx.fillStyle = '#f8fafc';
+      // Warm vintage cream paper base
+      ctx.fillStyle = '#f5efe1';
       ctx.fillRect(0, 0, width, height);
 
       const minDim = Math.max(width, height);
@@ -96,22 +91,22 @@ export function InteractiveMeshBackground() {
 
         const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
         grad.addColorStop(0, n.color);
-        grad.addColorStop(1, 'rgba(248, 250, 252, 0)');
+        grad.addColorStop(1, 'rgba(245, 239, 225, 0)');
         ctx.fillStyle = grad;
         ctx.beginPath();
         ctx.arc(cx, cy, r, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // Dedicated velvet cursor highlight bloom
+      // Warm sunlit cursor glow
       if (pointer.active) {
         const px = pointer.x * width;
         const py = pointer.y * height;
         const pr = minDim * 0.28;
         const pGrad = ctx.createRadialGradient(px, py, 0, px, py, pr);
-        pGrad.addColorStop(0, 'rgba(255, 255, 255, 0.55)');
-        pGrad.addColorStop(0.45, 'rgba(56, 189, 248, 0.14)');
-        pGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        pGrad.addColorStop(0, 'rgba(255, 251, 235, 0.55)');
+        pGrad.addColorStop(0.5, 'rgba(234, 179, 8, 0.12)');
+        pGrad.addColorStop(1, 'rgba(255, 251, 235, 0)');
         ctx.fillStyle = pGrad;
         ctx.beginPath();
         ctx.arc(px, py, pr, 0, Math.PI * 2);
@@ -143,17 +138,45 @@ export function InteractiveMeshBackground() {
   }, []);
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-slate-50">
+    <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#f5efe1]">
       <canvas
         ref={canvasRef}
-        className="h-full w-full scale-110 blur-[60px] saturate-125"
+        className="h-full w-full scale-110 blur-[58px] saturate-115"
       />
-      {/* Whisper-faint cartographic dot grid overlay */}
+
+      {/* Vintage atlas / drafting graph grid */}
+      <div
+        className="absolute inset-0 opacity-45"
+        style={{
+          backgroundImage:
+            'linear-gradient(to right, rgba(28, 25, 23, 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(28, 25, 23, 0.06) 1px, transparent 1px)',
+          backgroundSize: '36px 36px',
+        }}
+      />
+
+      {/* Subtle analog film-grain overlay (inline SVG fractal noise, zero external files) */}
+      <svg
+        className="absolute inset-0 h-full w-full opacity-[0.09] mix-blend-multiply"
+        aria-hidden="true"
+      >
+        <filter id="retro-grain">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.82"
+            numOctaves="2"
+            stitchTiles="stitch"
+          />
+          <feColorMatrix type="saturate" values="0" />
+        </filter>
+        <rect width="100%" height="100%" filter="url(#retro-grain)" />
+      </svg>
+
+      {/* Soft warm vignette */}
       <div
         className="absolute inset-0"
         style={{
-          backgroundImage: 'radial-gradient(rgba(15, 23, 42, 0.065) 1px, transparent 1px)',
-          backgroundSize: '26px 26px',
+          background:
+            'radial-gradient(circle at center, transparent 48%, rgba(28, 25, 23, 0.14) 100%)',
         }}
       />
     </div>
