@@ -894,7 +894,7 @@ export default function App() {
             <svg
               aria-hidden="true"
               viewBox="0 0 18 14"
-              className="santa-hat pointer-events-none absolute -top-[9px] -right-[7px] h-[14px] w-[18px]"
+              className="santa-hat pointer-events-none absolute -top-[2.5px] -right-[5.5px] h-[12px] w-[15px]"
             >
               {/* Hat body */}
               <path
