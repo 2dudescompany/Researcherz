@@ -885,10 +885,47 @@ export default function App() {
   return (
     <div className="flex h-full w-full flex-col overflow-hidden bg-slate-50 text-slate-900">
       {/* ==================== TOP HEADER ==================== */}
-      <header className="z-[1000] flex h-15 shrink-0 items-center justify-between gap-3 border-b-2 border-stone-900 bg-gradient-to-r from-[#faf5e8] via-[#fffdf7] to-[#eef4fb] px-4">
-        {/* Animated wordmark (text only, no logo) */}
-        <span className="researcherz-wordmark font-display shrink-0 cursor-default select-none text-base font-extrabold tracking-tight">
-          Researcherz
+      <header className="z-[1000] flex h-15 shrink-0 items-center justify-between gap-3 border-b border-stone-300 bg-[#f8f3e6] px-4">
+        {/* Clean wordmark with tiny festive Santa hat perched on 'z' */}
+        <span className="font-display group relative shrink-0 cursor-default select-none pr-1 text-base font-extrabold tracking-tight text-stone-900">
+          Researcher
+          <span className="relative inline-block">
+            z
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 18 14"
+              className="santa-hat pointer-events-none absolute -top-[9px] -right-[7px] h-[14px] w-[18px]"
+            >
+              {/* Hat body */}
+              <path
+                d="M2.2 10.2 C3.4 4.2 8.2 1.6 13.8 4.4 C11.6 5.2 10.6 7.4 10.4 10.2 Z"
+                fill="#dc2626"
+                stroke="#1c1917"
+                strokeWidth="0.7"
+                strokeLinejoin="round"
+              />
+              {/* Soft white brim */}
+              <rect
+                x="1.2"
+                y="9.4"
+                width="10.4"
+                height="2.7"
+                rx="1.35"
+                fill="#ffffff"
+                stroke="#1c1917"
+                strokeWidth="0.65"
+              />
+              {/* Tiny pom-pom */}
+              <circle
+                cx="14.5"
+                cy="4.8"
+                r="1.9"
+                fill="#ffffff"
+                stroke="#1c1917"
+                strokeWidth="0.65"
+              />
+            </svg>
+          </span>
         </span>
 
         {/* Autocomplete Geocoding Search Bar */}
@@ -1020,7 +1057,7 @@ export default function App() {
           }`}
         >
           {/* 3-Section World View Switch: Yuvraj | Hunny | Both */}
-          <div className="border-b border-stone-200 bg-gradient-to-r from-blue-50/75 via-[#faf6eb] to-orange-50/65 p-3">
+          <div className="border-b border-stone-200 bg-[#f8f3e6] p-3">
             <div className="mb-1.5 flex items-center justify-between">
               <span className="text-[10.5px] font-bold tracking-wider text-stone-600 uppercase">
                 Map View

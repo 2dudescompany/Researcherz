@@ -136,41 +136,26 @@
   animation: modalPop 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Subtle slow color-sweep shimmer on the Researcherz wordmark */
-@keyframes wordmarkShimmer {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+/* Subtle festive bob on the tiny Santa hat perched on 'z' */
+@keyframes santaHatBob {
+  0%, 72%, 100% { transform: rotate(12deg) translateY(0); }
+  80% { transform: rotate(17deg) translateY(-0.5px); }
+  88% { transform: rotate(8deg) translateY(0); }
+  94% { transform: rotate(14deg) translateY(-0.3px); }
 }
 
-.researcherz-wordmark {
-  background: linear-gradient(
-    110deg,
-    #1c1917 0%,
-    #1c1917 32%,
-    #2563eb 48%,
-    #f97316 62%,
-    #1c1917 78%,
-    #1c1917 100%
-  );
-  background-size: 260% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: wordmarkShimmer 7s ease-in-out infinite;
-  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+.santa-hat {
+  transform-origin: 4px 12px;
+  animation: santaHatBob 5.5s ease-in-out infinite;
 }
 
-.researcherz-wordmark:hover {
-  transform: translateY(-1px);
-  animation-duration: 2.6s;
+.group:hover .santa-hat {
+  animation-duration: 1.6s;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .researcherz-wordmark {
+  .santa-hat {
     animation: none;
-    color: #1c1917;
-    background: none;
   }
 }
 
