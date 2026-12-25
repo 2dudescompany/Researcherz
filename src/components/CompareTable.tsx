@@ -84,12 +84,12 @@ export function CompareTable({
   }
 
   return (
-    <div className="flex h-full flex-col bg-slate-50">
+    <div className="flex h-full flex-col bg-[#f5efe1]">
       <div className="slim-scroll flex-1 overflow-auto p-5 pr-9">
-        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <div className="overflow-hidden rounded-2xl border-2 border-stone-900 bg-[#fffdf7] shadow-[5px_5px_0_0_#1c1917]">
           <table className="w-full min-w-[1050px] border-collapse text-left text-xs">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50/90 text-[11px] font-semibold tracking-wide text-slate-600 uppercase">
+              <tr className="font-mono-code border-b-2 border-stone-900 bg-[#ebe1ca] text-[10.5px] font-bold tracking-wide text-stone-800 uppercase">
                 <th className="px-4 py-3">
                   <button
                     type="button"

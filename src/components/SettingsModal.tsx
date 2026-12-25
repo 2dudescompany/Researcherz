@@ -112,7 +112,7 @@ export function SettingsModal({
       onClick={onClose}
     >
       <div
-        className="slim-scroll max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl"
+        className="slim-scroll max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-2xl border-2 border-stone-900 bg-[#fffdf7] p-6 shadow-[8px_8px_0_0_#1c1917]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-5 flex items-start justify-between gap-4 border-b border-slate-100 pb-4">

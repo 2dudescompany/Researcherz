@@ -221,10 +221,10 @@ export function UniversityDrawer({
         aria-modal="true"
         aria-label={university.name}
         onClick={(e) => e.stopPropagation()}
-        className="animate-modal-pop flex max-h-[86vh] w-full max-w-[680px] flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl shadow-slate-900/20"
+        className="animate-modal-pop flex max-h-[86vh] w-full max-w-[680px] flex-col overflow-hidden rounded-2xl border-2 border-stone-900 bg-[#fffdf7] shadow-[8px_8px_0_0_#1c1917]"
       >
         {/* Clean Header */}
-        <div className="border-b border-slate-200 bg-slate-50/70 px-6 pt-5 pb-3.5">
+        <div className="border-b-2 border-stone-900 bg-[#ebe1ca] px-6 pt-5 pb-3.5">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <h2 className="font-display text-lg font-extrabold leading-tight text-slate-900">
@@ -475,7 +475,7 @@ export function UniversityDrawer({
               </div>
 
               {/* Clean Researched Info & Notes Pasteboard */}
-              <section className="rounded-2xl border border-slate-200 bg-slate-50/60 p-4">
+              <section className="rounded-xl border-2 border-stone-900 bg-[#faf6eb] p-4 shadow-[3px_3px_0_0_#1c1917]">
                 <div className="mb-2 flex items-center justify-between gap-2">
                   <h3 className="flex items-center gap-1.5 text-xs font-bold tracking-wide text-slate-800 uppercase">
                     <ClipboardPaste className="h-3.5 w-3.5 text-slate-500" />
@@ -1053,25 +1053,25 @@ const TONE_CLASSES: Record<
   { border: string; bg: string; hover: string; title: string; divider: string }
 > = {
   indigo: {
-    border: 'border-slate-200',
-    bg: 'bg-slate-50/60',
-    hover: 'hover:bg-slate-100/70',
-    title: 'text-slate-800',
-    divider: 'border-slate-200/70',
+    border: 'border-stone-900 border-2 shadow-[3px_3px_0_0_#1c1917]',
+    bg: 'bg-[#faf6eb]',
+    hover: 'hover:bg-[#f2ebda]',
+    title: 'text-stone-900 font-mono-code',
+    divider: 'border-stone-300',
   },
   violet: {
-    border: 'border-slate-200',
-    bg: 'bg-slate-50/60',
-    hover: 'hover:bg-slate-100/70',
-    title: 'text-slate-800',
-    divider: 'border-slate-200/70',
+    border: 'border-stone-900 border-2 shadow-[3px_3px_0_0_#1c1917]',
+    bg: 'bg-[#faf6eb]',
+    hover: 'hover:bg-[#f2ebda]',
+    title: 'text-stone-900 font-mono-code',
+    divider: 'border-stone-300',
   },
   emerald: {
-    border: 'border-slate-200',
-    bg: 'bg-slate-50/60',
-    hover: 'hover:bg-slate-100/70',
-    title: 'text-slate-800',
-    divider: 'border-slate-200/70',
+    border: 'border-stone-900 border-2 shadow-[3px_3px_0_0_#1c1917]',
+    bg: 'bg-[#faf6eb]',
+    hover: 'hover:bg-[#f2ebda]',
+    title: 'text-stone-900 font-mono-code',
+    divider: 'border-stone-300',
   },
 };
 
@@ -1094,7 +1094,7 @@ function AccordionSection({
 }) {
   const c = TONE_CLASSES[tone];
   return (
-    <section className={`overflow-hidden rounded-2xl border ${c.border} ${c.bg}`}>
+    <section className={`overflow-hidden rounded-xl ${c.border} ${c.bg}`}>
       <div
         role="button"
         tabIndex={0}

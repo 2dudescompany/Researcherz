@@ -88,7 +88,7 @@ export function ChatWidget({
       <div className="fixed bottom-5 left-4 z-[950] flex flex-col items-start gap-2">
         {/* Single calm one-line preview above the Chat icon for latest incoming unread message */}
         {showOneLinePreview && latestUnread && (
-          <div className="flex max-w-[270px] items-center gap-2 rounded-full border border-slate-200/95 bg-white/95 py-1.5 pr-2 pl-3 text-[11.5px] text-slate-800 shadow-lg shadow-slate-900/12 backdrop-blur-md">
+          <div className="flex max-w-[270px] items-center gap-2 rounded-full border-2 border-stone-900 bg-[#fffdf7] py-1.5 pr-2 pl-3 text-[11.5px] text-stone-900 shadow-[3px_3px_0_0_#1c1917]">
             <button
               type="button"
               onClick={() => setOpen(true)}
@@ -118,7 +118,7 @@ export function ChatWidget({
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="inline-flex items-center gap-2 rounded-full border border-slate-800 bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white shadow-lg shadow-slate-900/20 transition hover:bg-slate-800"
+          className="inline-flex items-center gap-2 rounded-full border-2 border-stone-900 bg-stone-900 px-4 py-2 text-xs font-bold text-[#fffdf7] shadow-[3px_3px_0_0_#78716c] transition hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0_0_#78716c]"
         >
           <MessageSquare className="h-4 w-4" />
           <span>Chat</span>
@@ -135,18 +135,18 @@ export function ChatWidget({
   let prevDay = '';
 
   return (
-    <div className="fixed bottom-5 left-4 z-[950] flex h-[400px] w-[320px] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl shadow-slate-900/20">
+    <div className="fixed bottom-5 left-4 z-[950] flex h-[400px] w-[320px] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl border-2 border-stone-900 bg-[#faf6eb] shadow-[6px_6px_0_0_#1c1917]">
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-slate-200 bg-slate-900 px-3.5 py-2.5 text-white">
+      <div className="flex items-center justify-between border-b-2 border-stone-900 bg-[#ebe1ca] px-3.5 py-2.5 text-stone-900">
         <div className="flex items-center gap-2">
-          <MessageSquare className="h-4 w-4 text-slate-300" />
-          <span className="text-xs font-bold">Messages</span>
+          <MessageSquare className="h-4 w-4 text-stone-700" />
+          <span className="font-mono-code text-xs font-bold tracking-wider uppercase">Messages</span>
           <div className="ml-1 flex -space-x-1">
             {members.slice(0, 3).map((m) => (
               <span
                 key={m.id}
                 title={m.displayName}
-                className="flex h-4.5 w-4.5 items-center justify-center rounded-full text-[8px] font-bold text-white ring-1 ring-slate-900"
+                className="flex h-4.5 w-4.5 items-center justify-center rounded-full border border-stone-900 text-[8px] font-bold text-white"
                 style={{ backgroundColor: m.tokenColor }}
               >
                 {m.initials.slice(0, 1)}
@@ -157,7 +157,7 @@ export function ChatWidget({
         <button
           type="button"
           onClick={() => setOpen(false)}
-          className="rounded-lg p-1 text-slate-300 hover:bg-white/10 hover:text-white"
+          className="rounded-lg p-1 text-stone-700 hover:bg-stone-900/10 hover:text-stone-900"
           title="Minimize chat"
         >
           <X className="h-4 w-4" />
@@ -165,7 +165,7 @@ export function ChatWidget({
       </div>
 
       {/* Messages List */}
-      <div className="slim-scroll flex-1 space-y-2.5 overflow-y-auto bg-slate-50 px-3 py-3">
+      <div className="slim-scroll flex-1 space-y-2.5 overflow-y-auto bg-[#faf6eb] px-3 py-3">
         {messages.length === 0 ? (
           <div className="flex h-full flex-col items-center justify-center text-center text-xs text-slate-400">
             <MessageSquare className="mb-2 h-6 w-6 opacity-40" />
@@ -227,7 +227,7 @@ export function ChatWidget({
       </div>
 
       {/* Composer */}
-      <div className="flex items-end gap-1.5 border-t border-slate-200 bg-white p-2.5">
+      <div className="flex items-end gap-1.5 border-t-2 border-stone-900 bg-[#ebe1ca] p-2.5">
         <textarea
           ref={inputRef}
           rows={1}
@@ -235,14 +235,14 @@ export function ChatWidget({
           onChange={(e) => setDraft(e.target.value)}
           onKeyDown={handleKeyDown}
           placeholder="Write a message..."
-          className="slim-scroll max-h-20 min-h-[34px] flex-1 resize-none rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none"
+          className="slim-scroll max-h-20 min-h-[34px] flex-1 resize-none rounded-xl border-2 border-stone-900 bg-[#fffdf7] px-3 py-2 text-xs text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-stone-900/15"
         />
         <button
           type="button"
           onClick={handleSend}
           disabled={!draft.trim()}
           title="Send message"
-          className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-xl bg-slate-900 text-white transition hover:bg-slate-800 disabled:opacity-40"
+          className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-xl border-2 border-stone-900 bg-stone-900 text-[#fffdf7] transition hover:bg-stone-800 disabled:opacity-40"
         >
           <Send className="h-3.5 w-3.5" />
         </button>

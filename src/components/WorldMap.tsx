@@ -433,17 +433,17 @@ export function WorldMap({
         onClick={onToggleSunShadow}
         title={showSunShadow ? 'Hide sun coverage shadow' : 'Show live sun coverage shadow'}
         aria-label={showSunShadow ? 'Hide sun coverage shadow' : 'Show live sun coverage shadow'}
-        className={`pointer-events-auto absolute right-4 bottom-[68px] z-[400] flex h-8 w-8 items-center justify-center rounded-full border shadow-md backdrop-blur-md transition ${
+        className={`pointer-events-auto absolute right-4 bottom-[68px] z-[400] flex h-8 w-8 items-center justify-center rounded-full border-2 border-stone-900 shadow-[2px_2px_0_0_#1c1917] transition hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0_0_#1c1917] ${
           showSunShadow
-            ? 'border-stone-900 bg-stone-900 text-amber-300'
-            : 'border-amber-200/90 bg-[#fffdf7]/95 text-amber-600 hover:bg-amber-50'
+            ? 'bg-stone-900 text-amber-300'
+            : 'bg-[#fffdf7] text-amber-600 hover:bg-[#ebe1ca]'
         }`}
       >
         <Sun className={`h-4 w-4 ${showSunShadow ? 'text-amber-300' : 'text-amber-500'}`} />
       </button>
 
       {/* Bottom-Right Compact User Key (classic mini user color circles) */}
-      <div className="pointer-events-auto absolute right-4 bottom-8 z-[400] flex max-w-[calc(100%-120px)] flex-wrap items-center gap-2.5 rounded-full border border-stone-300/90 bg-[#fffdf7]/95 px-3 py-1.5 shadow-md backdrop-blur-md">
+      <div className="pointer-events-auto absolute right-4 bottom-8 z-[400] flex max-w-[calc(100%-120px)] flex-wrap items-center gap-2.5 rounded-full border-2 border-stone-900 bg-[#fffdf7] px-3 py-1.5 shadow-[3px_3px_0_0_#1c1917]">
         {visibleMembers.map((m) => (
           <div key={m.id} className="flex items-center gap-1.5 text-[11px] font-medium text-slate-800">
             <span
@@ -471,12 +471,12 @@ export function WorldMap({
       </div>
 
       {/* Bottom-Left Map Zoom Controls (cleanly above Chat pill & 1-line preview) */}
-      <div className="pointer-events-auto absolute bottom-[116px] left-4 z-[400] flex flex-col overflow-hidden rounded-xl border border-stone-300/90 bg-[#fffdf7]/95 text-stone-700 shadow-md backdrop-blur-md">
+      <div className="pointer-events-auto absolute bottom-[116px] left-4 z-[400] flex flex-col overflow-hidden rounded-xl border-2 border-stone-900 bg-[#fffdf7] text-stone-800 shadow-[3px_3px_0_0_#1c1917]">
         <button
           type="button"
           onClick={() => mapRef.current?.zoomIn()}
           title="Zoom in"
-          className="flex h-8.5 w-8.5 items-center justify-center border-b border-slate-200/60 transition hover:bg-slate-100"
+          className="flex h-8.5 w-8.5 items-center justify-center border-b border-stone-300 transition hover:bg-[#ebe1ca]"
         >
           <Plus className="h-4 w-4" />
         </button>
@@ -484,7 +484,7 @@ export function WorldMap({
           type="button"
           onClick={() => mapRef.current?.zoomOut()}
           title="Zoom out"
-          className="flex h-8.5 w-8.5 items-center justify-center border-b border-slate-200/60 transition hover:bg-slate-100"
+          className="flex h-8.5 w-8.5 items-center justify-center border-b border-stone-300 transition hover:bg-[#ebe1ca]"
         >
           <Minus className="h-4 w-4" />
         </button>
@@ -492,7 +492,7 @@ export function WorldMap({
           type="button"
           onClick={handleFitAll}
           title="Fit all pinned universities"
-          className="flex h-8.5 w-8.5 items-center justify-center border-b border-slate-200/60 transition hover:bg-slate-100"
+          className="flex h-8.5 w-8.5 items-center justify-center border-b border-stone-300 transition hover:bg-[#ebe1ca]"
         >
           <Maximize2 className="h-3.5 w-3.5" />
         </button>
@@ -500,7 +500,7 @@ export function WorldMap({
           type="button"
           onClick={handleResetWorld}
           title="Reset world view"
-          className="flex h-8.5 w-8.5 items-center justify-center transition hover:bg-slate-100"
+          className="flex h-8.5 w-8.5 items-center justify-center transition hover:bg-[#ebe1ca]"
         >
           <Globe className="h-4 w-4" />
         </button>

@@ -109,11 +109,11 @@ export function GeocodingSearch({
 
   return (
     <div ref={wrapperRef} className="relative w-full max-w-xl">
-      <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/90 px-3 py-2 shadow-inner transition focus-within:border-blue-500 focus-within:bg-white focus-within:ring-4 focus-within:ring-blue-500/10">
+      <div className="flex items-center gap-2 rounded-xl border-2 border-stone-900 bg-[#fffdf7] px-3 py-1.5 shadow-[2px_2px_0_0_#1c1917] transition focus-within:ring-2 focus-within:ring-stone-900/15">
         {loading ? (
-          <Loader2 className="h-4 w-4 shrink-0 animate-spin text-blue-600" />
+          <Loader2 className="h-4 w-4 shrink-0 animate-spin text-stone-700" />
         ) : (
-          <Search className="h-4 w-4 shrink-0 text-slate-400" />
+          <Search className="h-4 w-4 shrink-0 text-stone-500" />
         )}
         <input
           ref={inputRef}
@@ -128,7 +128,7 @@ export function GeocodingSearch({
           }}
           onKeyDown={handleKeyDown}
           placeholder="Search any university to pin on the map (e.g. Oxford, MIT, TU Delft)..."
-          className="w-full bg-transparent text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none"
+          className="w-full bg-transparent text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none"
         />
         {query && (
           <button
@@ -148,7 +148,7 @@ export function GeocodingSearch({
       </div>
 
       {open && (query.trim().length >= 2 || errorMsg) && (
-        <div className="absolute top-[calc(100%+8px)] right-0 left-0 z-[1000] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl shadow-slate-900/15">
+        <div className="absolute top-[calc(100%+8px)] right-0 left-0 z-[1000] overflow-hidden rounded-2xl border-2 border-stone-900 bg-[#fffdf7] shadow-[5px_5px_0_0_#1c1917]">
           {errorMsg && (
             <div className="px-4 py-3 text-xs font-medium text-rose-600">{errorMsg}</div>
           )}

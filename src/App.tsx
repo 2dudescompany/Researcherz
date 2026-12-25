@@ -885,7 +885,7 @@ export default function App() {
   return (
     <div className="flex h-full w-full flex-col overflow-hidden bg-slate-50 text-slate-900">
       {/* ==================== TOP HEADER ==================== */}
-      <header className="z-[1000] flex h-15 shrink-0 items-center justify-between gap-3 border-b border-stone-400/70 bg-[#ebe1ca] px-4">
+      <header className="z-[1000] flex h-15 shrink-0 items-center justify-between gap-3 border-b-2 border-stone-900 bg-[#ebe1ca] px-4">
         {/* Clean wordmark with tiny festive Santa hat perched on 'z' */}
         <span className="font-display group relative shrink-0 cursor-default select-none pr-1 text-base font-extrabold tracking-tight text-stone-900">
           Researcher
@@ -942,14 +942,14 @@ export default function App() {
 
         {/* Right Controls: Map/Table, Compact Profile Picker, Settings */}
         <div className="flex shrink-0 items-center gap-2">
-          <div className="flex items-center rounded-xl border border-slate-200 bg-slate-100 p-0.5">
+          <div className="flex items-center rounded-xl border-2 border-stone-900 bg-[#fffdf7] p-0.5 shadow-[2px_2px_0_0_#1c1917]">
             <button
               type="button"
               onClick={() => setViewMode('map')}
-              className={`inline-flex h-7.5 w-8 items-center justify-center rounded-lg transition ${
+              className={`inline-flex h-7 w-7.5 items-center justify-center rounded-lg transition ${
                 viewMode === 'map'
-                  ? 'bg-slate-900 text-white shadow-xs'
-                  : 'text-slate-500 hover:text-slate-900'
+                  ? 'bg-stone-900 text-[#fffdf7]'
+                  : 'text-stone-600 hover:text-stone-900'
               }`}
               title="Map view"
               aria-label="Map view"
@@ -959,10 +959,10 @@ export default function App() {
             <button
               type="button"
               onClick={() => setViewMode('table')}
-              className={`inline-flex h-7.5 w-8 items-center justify-center rounded-lg transition ${
+              className={`inline-flex h-7 w-7.5 items-center justify-center rounded-lg transition ${
                 viewMode === 'table'
-                  ? 'bg-slate-900 text-white shadow-xs'
-                  : 'text-slate-500 hover:text-slate-900'
+                  ? 'bg-stone-900 text-[#fffdf7]'
+                  : 'text-stone-600 hover:text-stone-900'
               }`}
               title="Table view"
               aria-label="Table view"
@@ -972,9 +972,9 @@ export default function App() {
           </div>
 
           {activeMember && (
-            <div className="inline-flex h-8.5 items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-xs font-semibold text-slate-800">
+            <div className="inline-flex h-8.5 items-center gap-1.5 rounded-xl border-2 border-stone-900 bg-[#fffdf7] px-2.5 text-xs font-bold text-stone-900 shadow-[2px_2px_0_0_#1c1917]">
               <span
-                className="h-2.5 w-2.5 shrink-0 rounded-full"
+                className="h-2.5 w-2.5 shrink-0 rounded-full border border-stone-900"
                 style={{ backgroundColor: activeMember.tokenColor }}
               />
               <span className="hidden sm:inline">{activeMember.displayName}</span>
@@ -982,7 +982,7 @@ export default function App() {
                 type="button"
                 onClick={handleSignOut}
                 title="Sign out / switch account"
-                className="ml-0.5 rounded-md p-0.5 text-slate-400 transition hover:bg-slate-200/70 hover:text-slate-700"
+                className="ml-0.5 rounded-md p-0.5 text-stone-500 transition hover:bg-stone-200/70 hover:text-stone-900"
               >
                 <LogOut className="h-3.5 w-3.5" />
               </button>
@@ -992,7 +992,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => setSettingsOpen(true)}
-            className="inline-flex h-8.5 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
+            className="inline-flex h-8.5 items-center gap-1.5 rounded-xl border-2 border-stone-900 bg-[#fffdf7] px-2.5 text-xs font-semibold text-stone-800 shadow-[2px_2px_0_0_#1c1917] transition hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0_0_#1c1917]"
             title="Members & Sync Settings"
           >
             {mode === 'supabase' ? (
@@ -1044,29 +1044,29 @@ export default function App() {
           type="button"
           onClick={() => setSidebarOpen((v) => !v)}
           title={sidebarOpen ? 'Collapse panel' : 'Expand panel'}
-          className="absolute top-3 z-[550] flex h-8 w-6 items-center justify-center rounded-l-lg border border-r-0 border-slate-200 bg-white/95 text-slate-500 shadow-sm backdrop-blur transition-all duration-200 hover:text-slate-900"
+          className="absolute top-3 z-[550] flex h-8 w-6 items-center justify-center rounded-l-lg border-2 border-r-0 border-stone-900 bg-[#ebe1ca] text-stone-800 shadow-[-2px_2px_0_0_#1c1917] transition-all duration-200 hover:bg-[#e2d5b7]"
           style={{ right: sidebarOpen ? '300px' : '0px' }}
         >
           {sidebarOpen ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
         </button>
 
-        {/* Minimal Right Panel */}
+        {/* Retro Parchment Right Panel */}
         <aside
-          className={`z-[500] flex shrink-0 flex-col border-l border-stone-300 bg-[#fffdf7] transition-all duration-200 ${
+          className={`z-[500] flex shrink-0 flex-col border-l-2 border-stone-900 bg-[#faf6eb] transition-all duration-200 ${
             sidebarOpen ? 'w-[300px] max-w-[82vw]' : 'w-0 overflow-hidden border-l-0'
           }`}
         >
           {/* 3-Section World View Switch: Yuvraj | Hunny | Both */}
-          <div className="border-b border-stone-300/80 bg-[#ebe1ca] p-3">
+          <div className="border-b-2 border-stone-900 bg-[#ebe1ca] p-3">
             <div className="mb-1.5 flex items-center justify-between">
-              <span className="text-[10.5px] font-bold tracking-wider text-stone-600 uppercase">
+              <span className="font-mono-code text-[10px] font-bold tracking-[0.14em] text-stone-700 uppercase">
                 Map View
               </span>
-              <span className="rounded-full border border-stone-200 bg-white/80 px-2 py-0.5 text-[10.5px] font-semibold text-stone-700">
+              <span className="font-mono-code rounded-full border border-stone-900 bg-[#fffdf7] px-2 py-0.5 text-[10px] font-bold text-stone-900">
                 {filteredUniversities.length} {filteredUniversities.length === 1 ? 'pin' : 'pins'}
               </span>
             </div>
-            <div className="flex items-center gap-1 rounded-xl border border-stone-200/80 bg-white/75 p-1">
+            <div className="flex items-center gap-1 rounded-xl border-2 border-stone-900 bg-[#fffdf7] p-1">
               {/* Active user's own view stays prominent; other user & Both stay smaller and quieter */}
               {(() => {
                 const ordered = [...snapshot.members].sort((a, b) =>
@@ -1117,22 +1117,22 @@ export default function App() {
           </div>
 
           {/* Search + Collapsible Filters */}
-          <div className="border-b border-slate-100 px-3 py-2.5">
+          <div className="border-b border-dashed border-stone-300 px-3 py-2.5">
             <div className="flex items-center gap-1.5">
               <div className="relative flex-1">
-                <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+                <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-stone-500" />
                 <input
                   type="text"
                   value={listSearch}
                   onChange={(e) => setListSearch(e.target.value)}
                   placeholder="Filter list..."
-                  className="w-full rounded-lg border border-slate-200 bg-slate-50 py-1.5 pr-7 pl-8 text-xs text-slate-800 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none"
+                  className="w-full rounded-lg border-2 border-stone-900 bg-[#fffdf7] py-1.5 pr-7 pl-8 text-xs text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-stone-900/15"
                 />
                 {listSearch && (
                   <button
                     type="button"
                     onClick={() => setListSearch('')}
-                    className="absolute top-1/2 right-2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+                    className="absolute top-1/2 right-2 -translate-y-1/2 text-stone-500 hover:text-stone-900"
                   >
                     <X className="h-3 w-3" />
                   </button>
@@ -1142,10 +1142,10 @@ export default function App() {
                 type="button"
                 onClick={() => setFiltersOpen((v) => !v)}
                 title="Status & country filters"
-                className={`inline-flex h-7.5 shrink-0 items-center gap-1 rounded-lg border px-2 text-xs font-medium transition ${
+                className={`inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border-2 border-stone-900 px-2 text-xs font-bold transition ${
                   filtersOpen || activeFilterCount > 0
-                    ? 'border-slate-900 bg-slate-900 text-white'
-                    : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                    ? 'bg-stone-900 text-[#fffdf7]'
+                    : 'bg-[#fffdf7] text-stone-800 hover:bg-[#ebe1ca]'
                 }`}
               >
                 <SlidersHorizontal className="h-3 w-3" />
@@ -1230,18 +1230,18 @@ export default function App() {
                       setDrawerInitialUser(worldView === 'both' ? null : worldView);
                     }}
                     style={isSelected ? undefined : accentStyle}
-                    className={`w-full rounded-xl border px-3 py-2.5 text-left transition ${
+                    className={`w-full rounded-xl border-2 border-stone-900 px-3 py-2.5 text-left transition ${
                       isSelected
-                        ? 'border-slate-900 bg-slate-900 text-white shadow-sm'
-                        : 'border-slate-200/80 bg-white hover:border-slate-300 hover:bg-slate-50'
+                        ? 'bg-stone-900 text-[#fffdf7] shadow-[3px_3px_0_0_#78716c]'
+                        : 'bg-[#fffdf7] text-stone-900 shadow-[3px_3px_0_0_#1c1917] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0_0_#1c1917]'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
                       <div className="min-w-0">
-                        <div className="truncate text-xs font-semibold">{uni.name}</div>
+                        <div className="truncate text-xs font-bold">{uni.name}</div>
                         <div
                           className={`mt-0.5 truncate text-[11px] ${
-                            isSelected ? 'text-slate-300' : 'text-slate-500'
+                            isSelected ? 'text-stone-300' : 'text-stone-500'
                           }`}
                         >
                           {[uni.city, uni.country].filter(Boolean).join(', ')}
@@ -1305,12 +1305,12 @@ export default function App() {
       {/* Subtle cloud sync toast (Supabase mode only) */}
       {syncNotice && (
         <div
-          className={`fixed top-18 left-1/2 z-[1250] -translate-x-1/2 rounded-full border px-3.5 py-1.5 text-xs font-semibold shadow-lg backdrop-blur-md ${
+          className={`fixed top-18 left-1/2 z-[1250] -translate-x-1/2 rounded-full border-2 border-stone-900 px-3.5 py-1.5 text-xs font-bold shadow-[3px_3px_0_0_#1c1917] ${
             syncNotice.kind === 'error'
-              ? 'border-rose-200 bg-rose-50/95 text-rose-700'
+              ? 'bg-rose-100 text-rose-900'
               : syncNotice.kind === 'saved'
-                ? 'border-emerald-200 bg-emerald-50/95 text-emerald-700'
-                : 'border-indigo-200 bg-white/95 text-indigo-700'
+                ? 'bg-emerald-100 text-emerald-900'
+                : 'bg-[#fffdf7] text-stone-900'
           }`}
         >
           {syncNotice.text}
