@@ -89,8 +89,32 @@ export function QuickAccessGate({
   };
 
   return (
-    <div className="flex h-full w-full items-center justify-center bg-slate-50 p-4">
-      <div className="animate-modal-pop w-full max-w-md rounded-3xl border border-slate-200 bg-white p-8 shadow-xl shadow-slate-900/8">
+    <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-slate-50 p-4">
+      {/* Subtle moving abstract background */}
+      <div className="entry-grid-bg pointer-events-none absolute inset-0" />
+      <div
+        className="entry-orb-a pointer-events-none absolute -top-28 -left-24 h-[420px] w-[420px] rounded-full blur-3xl"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(37, 99, 235, 0.24) 0%, rgba(37, 99, 235, 0) 70%)',
+        }}
+      />
+      <div
+        className="entry-orb-b pointer-events-none absolute -right-24 -bottom-28 h-[460px] w-[460px] rounded-full blur-3xl"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(249, 115, 22, 0.22) 0%, rgba(249, 115, 22, 0) 70%)',
+        }}
+      />
+      <div
+        className="entry-orb-c pointer-events-none absolute top-1/4 right-1/4 h-[340px] w-[340px] rounded-full blur-3xl"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(14, 165, 233, 0.16) 0%, rgba(14, 165, 233, 0) 70%)',
+        }}
+      />
+
+      <div className="animate-modal-pop relative z-10 w-full max-w-md rounded-3xl border border-white/80 bg-white/88 p-8 shadow-xl shadow-slate-900/10 backdrop-blur-xl">
         {/* Brand (text only, no logo) */}
         <div className="mb-7 flex flex-col items-center text-center">
           <h1 className="font-display text-2xl font-extrabold tracking-tight text-slate-900">
