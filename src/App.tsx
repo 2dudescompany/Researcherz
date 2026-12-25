@@ -885,9 +885,9 @@ export default function App() {
   return (
     <div className="flex h-full w-full flex-col overflow-hidden bg-slate-50 text-slate-900">
       {/* ==================== TOP HEADER ==================== */}
-      <header className="z-[1000] flex h-15 shrink-0 items-center justify-between gap-3 border-b border-slate-200 bg-white px-4">
-        {/* Brand (text only, no logo) */}
-        <span className="font-display shrink-0 text-base font-extrabold tracking-tight text-slate-900">
+      <header className="z-[1000] flex h-15 shrink-0 items-center justify-between gap-3 border-b-2 border-stone-900 bg-gradient-to-r from-[#faf5e8] via-[#fffdf7] to-[#eef4fb] px-4">
+        {/* Animated wordmark (text only, no logo) */}
+        <span className="researcherz-wordmark font-display shrink-0 cursor-default select-none text-base font-extrabold tracking-tight">
           Researcherz
         </span>
 
@@ -1015,21 +1015,21 @@ export default function App() {
 
         {/* Minimal Right Panel */}
         <aside
-          className={`z-[500] flex shrink-0 flex-col border-l border-slate-200 bg-white transition-all duration-200 ${
+          className={`z-[500] flex shrink-0 flex-col border-l border-stone-300 bg-[#fffdf7] transition-all duration-200 ${
             sidebarOpen ? 'w-[300px] max-w-[82vw]' : 'w-0 overflow-hidden border-l-0'
           }`}
         >
           {/* 3-Section World View Switch: Yuvraj | Hunny | Both */}
-          <div className="border-b border-slate-100 bg-slate-50/60 p-3">
+          <div className="border-b border-stone-200 bg-gradient-to-r from-blue-50/75 via-[#faf6eb] to-orange-50/65 p-3">
             <div className="mb-1.5 flex items-center justify-between">
-              <span className="text-[10.5px] font-bold tracking-wider text-slate-500 uppercase">
+              <span className="text-[10.5px] font-bold tracking-wider text-stone-600 uppercase">
                 Map View
               </span>
-              <span className="rounded-full bg-slate-200/80 px-2 py-0.5 text-[10.5px] font-semibold text-slate-700">
+              <span className="rounded-full border border-stone-200 bg-white/80 px-2 py-0.5 text-[10.5px] font-semibold text-stone-700">
                 {filteredUniversities.length} {filteredUniversities.length === 1 ? 'pin' : 'pins'}
               </span>
             </div>
-            <div className="flex items-center gap-1 rounded-xl bg-slate-100 p-1">
+            <div className="flex items-center gap-1 rounded-xl border border-stone-200/80 bg-white/75 p-1">
               {/* Active user's own view stays prominent; other user & Both stay smaller and quieter */}
               {(() => {
                 const ordered = [...snapshot.members].sort((a, b) =>

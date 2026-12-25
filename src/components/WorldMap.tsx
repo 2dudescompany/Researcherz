@@ -435,15 +435,15 @@ export function WorldMap({
         aria-label={showSunShadow ? 'Hide sun coverage shadow' : 'Show live sun coverage shadow'}
         className={`pointer-events-auto absolute right-4 bottom-[68px] z-[400] flex h-8 w-8 items-center justify-center rounded-full border shadow-md backdrop-blur-md transition ${
           showSunShadow
-            ? 'border-slate-900 bg-slate-900 text-amber-300'
-            : 'border-slate-200/90 bg-white/92 text-slate-600 hover:bg-white hover:text-amber-600'
+            ? 'border-stone-900 bg-stone-900 text-amber-300'
+            : 'border-amber-200/90 bg-[#fffdf7]/95 text-amber-600 hover:bg-amber-50'
         }`}
       >
         <Sun className={`h-4 w-4 ${showSunShadow ? 'text-amber-300' : 'text-amber-500'}`} />
       </button>
 
       {/* Bottom-Right Compact User Key (classic mini user color circles) */}
-      <div className="pointer-events-auto absolute right-4 bottom-8 z-[400] flex max-w-[calc(100%-120px)] flex-wrap items-center gap-2.5 rounded-full border border-slate-200/90 bg-white/92 px-3 py-1.5 shadow-md backdrop-blur-md">
+      <div className="pointer-events-auto absolute right-4 bottom-8 z-[400] flex max-w-[calc(100%-120px)] flex-wrap items-center gap-2.5 rounded-full border border-stone-300/90 bg-[#fffdf7]/95 px-3 py-1.5 shadow-md backdrop-blur-md">
         {visibleMembers.map((m) => (
           <div key={m.id} className="flex items-center gap-1.5 text-[11px] font-medium text-slate-800">
             <span
@@ -471,7 +471,7 @@ export function WorldMap({
       </div>
 
       {/* Bottom-Left Map Zoom Controls (cleanly above Chat pill & 1-line preview) */}
-      <div className="pointer-events-auto absolute bottom-[116px] left-4 z-[400] flex flex-col overflow-hidden rounded-xl border border-slate-200/90 bg-white/92 text-slate-700 shadow-md backdrop-blur-md">
+      <div className="pointer-events-auto absolute bottom-[116px] left-4 z-[400] flex flex-col overflow-hidden rounded-xl border border-stone-300/90 bg-[#fffdf7]/95 text-stone-700 shadow-md backdrop-blur-md">
         <button
           type="button"
           onClick={() => mapRef.current?.zoomIn()}
