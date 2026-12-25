@@ -885,7 +885,7 @@ export default function App() {
   return (
     <div className="flex h-full w-full flex-col overflow-hidden bg-slate-50 text-slate-900">
       {/* ==================== TOP HEADER ==================== */}
-      <header className="z-[1000] flex h-15 shrink-0 items-center justify-between gap-3 border-b border-stone-300 bg-[#f8f3e6] px-4">
+      <header className="z-[1000] flex h-15 shrink-0 items-center justify-between gap-3 border-b border-stone-400/70 bg-[#ebe1ca] px-4">
         {/* Clean wordmark with tiny festive Santa hat perched on 'z' */}
         <span className="font-display group relative shrink-0 cursor-default select-none pr-1 text-base font-extrabold tracking-tight text-stone-900">
           Researcher
@@ -1057,7 +1057,7 @@ export default function App() {
           }`}
         >
           {/* 3-Section World View Switch: Yuvraj | Hunny | Both */}
-          <div className="border-b border-stone-200 bg-[#f8f3e6] p-3">
+          <div className="border-b border-stone-300/80 bg-[#ebe1ca] p-3">
             <div className="mb-1.5 flex items-center justify-between">
               <span className="text-[10.5px] font-bold tracking-wider text-stone-600 uppercase">
                 Map View
